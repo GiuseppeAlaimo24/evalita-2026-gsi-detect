@@ -1,0 +1,14 @@
+paths:
+  dev_set: "dati/dev_set.jsonl"
+  test_set: "dati/test_set.jsonl"
+
+data:
+  val_size: 0.2          # 80% Train / 20% Validation su dev_set
+  seed: 42               # Seed fisso per garantire split identici
+  max_length: 176        # Scelto da esplorazione_dati.py (99° percentile = 164, max dev = 173)
+
+model:
+  pretrained_id: "dbmdz/bert-base-italian-cased"  # Modello BERT pre-addestrato su dati italiani
+
+training:
+  batch_size: 16
