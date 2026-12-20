@@ -9,6 +9,11 @@ data:
 
 model:
   pretrained_id: "dbmdz/bert-base-italian-cased"  # Modello BERT pre-addestrato su dati italiani
+  dropout: 0.4           # Dropout elevato per contrastare l'overfitting su pochi dati
+  pooling: "mean"      
+  unfreeze_layers: 3     # Numero di blocchi Transformer finali sbloccati in 'parziale_bert'
+  bilstm_hidden: 128     # Dimensione hidden per singola direzione della baseline BiLSTM
+
 
 training:
   batch_size: 16
