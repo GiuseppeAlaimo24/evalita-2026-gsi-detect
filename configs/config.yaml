@@ -1,11 +1,12 @@
 paths:
   dev_set: "dati/dev_set.jsonl"
   test_set: "dati/test_set.jsonl"
+  output_dir: "outputs"
 
 data:
   val_size: 0.2          # 80% Train / 20% Validation su dev_set
   seed: 42               # Seed fisso per garantire split identici
-  max_length: 176        # Scelto da esplorazione_dati.py (99° percentile = 164, max dev = 173)
+  max_length: 176        # Scelto dallo Step 1 (99° percentile = 164, max dev = 173)
 
 model:
   pretrained_id: "dbmdz/bert-base-italian-cased"  # Modello BERT pre-addestrato su dati italiani
@@ -17,3 +18,12 @@ model:
 
 training:
   batch_size: 16
+  lr: 2.0e-5          
+  partial_lr: 5.0e-5     # Learning rate per fine-tuning parziale ('partial_bert')
+  head_lr: 3.0e-3        # Learning rate più alto per la testa lineare dei modelli con backbone congelato (static_emb, frozen_bert) e BiLSTM in classificazione
+  reg_head_lr: 1.0e-3    # learning rate più piccolo per teste lineari dei modelli con backbone congelato (static_emb, frozen_bert) e BiLSTM in regressione   
+  epochs: 20 
+  head_epochs: 25        # Per i modelli con backbone congelato addestriamo solo la testa lineare per 25 epoche            
+  weight_decay: 0.05  
+  warmup_ratio: 0.1      
+  patience: 4            # Early Stopping: ferma se la metrica di validation non migliora per 4 epoche
